@@ -5,12 +5,17 @@ on:
 
 jobs:
   build-bsp612:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Liberar espaço em disco no runner
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
           df -h
+
+      - name: Configurar swap (10 GB)
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 10
 
       - name: Checkout do fork
         uses: actions/checkout@v4
@@ -19,22 +24,23 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            bc bison flex libssl-dev libelf-dev dwarves \
-            device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
-      - name: Instalar dependências de build
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
             bc bison flex libssl-dev libelf-dev libdw-dev pkg-config dwarves \
             device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
-
 
       - name: Instalar Rust 1.82.0 + rust-src (exigido pelo CONFIG_RUST / ashmem)
         run: |
           rustup toolchain install 1.82.0 --profile minimal --component rust-src
           ls -l "$HOME/.rustup/toolchains/1.82.0-x86_64-unknown-linux-gnu/bin/rustc"
 
-      - name: Baixar AOSP Clang r547379 e bindgen
+      - name: Cache do AOSP Clang r547379 e bindgen
+        id: tc-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/android/prebuilts
+          key: aosp-clang-r547379-v1
+
+      - name: Baixar AOSP Clang r547379 e bindgen (se fora do cache)
+        if: steps.tc-cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379"
           mkdir -p "$HOME/android/prebuilts/clang-tools/linux-x86/bin"
@@ -53,6 +59,8 @@ jobs:
           tar -xzf /tmp/clang-tools.tar.gz -C "$HOME/android/prebuilts/clang-tools/linux-x86/bin"
           rm -f /tmp/clang-tools.tar.gz
 
+      - name: Verificar toolchain
+        run: |
           "$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379/bin/clang" --version
           "$HOME/android/prebuilts/clang-tools/linux-x86/bin/bindgen" --version
 
@@ -65,7 +73,6 @@ jobs:
 
       - name: Montar e compilar bsp612 (GKI + soc-repo + dtbs)
         env:
-          
           J: 4
         run: |
           ./bsp612/assemble.sh
