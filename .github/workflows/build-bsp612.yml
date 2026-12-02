@@ -21,6 +21,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             bc bison flex libssl-dev libelf-dev dwarves \
             device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
+      - name: Instalar dependências de build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison flex libssl-dev libelf-dev libdw-dev pkg-config dwarves \
+            device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
+
 
       - name: Instalar Rust 1.82.0 + rust-src (exigido pelo CONFIG_RUST / ashmem)
         run: |
