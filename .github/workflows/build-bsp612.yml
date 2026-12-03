@@ -12,10 +12,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
           df -h
 
-      - name: Configurar swap (10 GB)
-        uses: pierotofy/set-swap-space@master
-        with:
-          swap-size-gb: 10
+
 
       - name: Checkout do fork
         uses: actions/checkout@v4
