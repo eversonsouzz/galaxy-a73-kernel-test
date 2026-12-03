@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy A73 5G (SM-A736B / a73xq): Synaptics S3908 touchscreen (I2C 0x4b on QUP SE13)
+ * Values extracted from /sys/firmware/fdt (a73_live.dts, board-id 0x22 0x2).
+ */
+
+&pm8350c_l7 {
+regulator-min-microvolt = <3300000>;
+regulator-max-microvolt = <3300000>;
+regulator-boot-on;
+};
+
+/ {
+tsp_avdd_reg: fixed_regulator@0 {
+compatible = "regulator-fixed";
+regulator-name = "fixed_regulator0";
+gpio = <&tlmm 106 0>;
+enable-active-high;
+};
+};
+
+&tlmm {
+synaptics_attn_irq: synaptics_attn_irq {
+mux {
+pins = "gpio81";
+function = "gpio";
+};
+config {
+pins = "gpio81";
+input-enable;
+bias-disable;
+};
+};
+
+synaptics_attn_input: synaptics_attn_input {
+mux {
+pins = "gpio81";
+function = "gpio";
+};
+config {
+pins = "gpio81";
+input-enable;
+bias-pull-down;
+};
+};
+};
+
+&qupv3_se13_i2c {
+status = "okay";
+
+touchscreen@4b {
+status = "okay";
+compatible = "synaptics,synaptics_ts";
+reg = <0x4b>;
+pinctrl-names = "on_state", "off_state";
+pinctrl-0 = <&synaptics_attn_irq>;
+pinctrl-1 = <&synaptics_attn_input>;
+tsp_io_ldo-supply = <&pm8350c_l7>;
+tsp_avdd_ldo-supply = <&tsp_avdd_reg>;
+sec,irq_gpio = <&tlmm 81 0>;
+sec,project_name = "a73xq", "m52xq";
+sec,bringup;
+sec,ss_touch_num = <1>;
+sec,area-size = <0x85 0x10a 0x155>;
+sec,max_coords = <4096 4096>;
+enable_settings_aot;
+support_dex_mode;
+support_ear_detect_mode;
+support_refresh_rate_mode;
+support_open_short_test;
+support_fod;
+support_fod_lp_mode;
+support_vrr;
+sec,lcdid_mask = <0xfffff0>;
+sec,select_lcdid = <0x801000 0x11000 0x21000 0x801040>;
+sec,firmware_name = "tsp_synaptics/s3908_a73xq_sdc.bin",
+    "tsp_synaptics/s3908_a73xq_boe.bin",
+    "tsp_synaptics/s3908_a73xq_csot.bin",
+    "tsp_synaptics/s3908_a73xq_sdc_4th.bin";
+sec,tclm_level = <0xff>;
+sec,afe_base = <0>;
+sec,enable_sysinput_enabled;
+};
+};
