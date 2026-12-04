@@ -12,8 +12,6 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
           df -h
 
-
-
       - name: Checkout do fork
         uses: actions/checkout@v4
 
@@ -24,7 +22,7 @@ jobs:
             bc bison flex libssl-dev libelf-dev libdw-dev pkg-config dwarves \
             device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
 
-      - name: Instalar Rust 1.82.0 + rust-src (exigido pelo CONFIG_RUST / ashmem)
+      - name: Instalar Rust 1.82.0 + rust-src
         run: |
           rustup toolchain install 1.82.0 --profile minimal --component rust-src
           ls -l "$HOME/.rustup/toolchains/1.82.0-x86_64-unknown-linux-gnu/bin/rustc"
@@ -36,7 +34,7 @@ jobs:
           path: ~/android/prebuilts
           key: aosp-clang-r547379-v1
 
-      - name: Baixar AOSP Clang r547379 e bindgen (se fora do cache)
+      - name: Baixar AOSP Clang r547379 e bindgen
         if: steps.tc-cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379"
@@ -61,7 +59,7 @@ jobs:
           "$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379/bin/clang" --version
           "$HOME/android/prebuilts/clang-tools/linux-x86/bin/bindgen" --version
 
-      - name: Baixar apenas os sources do bsp612 (shallow)
+      - name: Baixar sources do bsp612 (shallow)
         run: |
           ./tools/fetch-sources.sh \
             bsp612/kernel \
@@ -80,6 +78,17 @@ jobs:
           ./bsp612/build.sh collect
           ls -lh bsp612/out/dist/ bsp612/out/dist/dtb/
 
+      - name: Compilar sec_core e touch A73 (synaptics_ts.ko)
+        run: |
+          KBUILD_BUILD_USER=android-build KBUILD_BUILD_HOST=localhost \
+          make -C bsp612/kernel ARCH=arm64 \
+            LLVM="$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379/bin/" \
+            O="$PWD/bsp612/out/lahaina" M="$PWD/samsung612/modules/sec_core" \
+            -j4 modules
+
+          sh drivers612/touch/build.sh
+          ls -lh samsung612/modules/sec_core/*.ko drivers612/touch/src/*.ko
+
       - name: Upload do artefato bsp612-dist
         uses: actions/upload-artifact@v4
         with:
@@ -91,4 +100,6 @@ jobs:
             bsp612/out/dist/modules-soc.list
             bsp612/out/dist/lib/
             bsp612/out/config-not-taken.txt
+            samsung612/modules/sec_core/sec_core.ko
+            drivers612/touch/src/*.ko
           retention-days: 5
