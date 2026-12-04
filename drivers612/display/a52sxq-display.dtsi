@@ -33,7 +33,7 @@
 
 #include "dts/yupik-sde.dtsi"
 #include "dts/a52sxq-display-board.dtsi"
-#include "dts/a52sxq-panel-S6E3FC3_AMS646YD01_LO_FHD.dtsi"
+#include "dts/a73xq-panel-SW83109_WM6676Z21_FHD.dtsi"
 #include "dts/a52sxq-panel-PBA_BOOTING_FHD.dtsi"
 
 /* ---------------------------------------------------------------------------------------------
@@ -80,7 +80,7 @@
 	clock-names = "pll_byte_clk0", "pll_dsi_clk0", "mdp_core_clk";
 };
 
-&ss_dsi_panel_S6E3FC3_AMS646YD01_LO_FHD {
+&ss_dsi_panel_SW83109_WM6676Z21_FHD {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";	/* was mux_byte_clk0, mux_pixel_clk0 */
 };
 

@@ -120,6 +120,9 @@ jobs:
 
           cp bsp612/out/dist/Image out-pack/
           cp bsp612/out/dist/dtb/yupik.dtb out-pack/dtb/
+          mkdir -p out-pack/include/dt-bindings
+          cp -a bsp612/kernel/include/dt-bindings/. out-pack/include/dt-bindings/
+          cp -a bsp612/soc-repo/include/dt-bindings/. out-pack/include/dt-bindings/
           cp bsp612/out/dist/modules-gki.list bsp612/out/dist/modules-soc.list out-pack/
           find bsp612/out/dist/lib -name '*.ko' -exec cp {} out-pack/modules/base/ \;
 
@@ -127,6 +130,7 @@ jobs:
           cp drivers612/touch/src/*.ko out-pack/modules/a73/
           cp drivers612/display/lcd_class/lcd.ko out-pack/modules/a73/
           cp drivers612/display/sec_panel_notifier_v2/sec_panel_notifier_v2.ko out-pack/modules/a73/
+          cp drivers612/display/techpack/mm-drivers/msm_ext_display/msm_ext_display.ko out-pack/modules/a73/
           cp drivers612/display/techpack/display-drivers/msm/msm_drm.ko out-pack/modules/a73/
 
           find out-pack/modules -name '*.ko' -exec "$STRIP" --strip-debug {} +

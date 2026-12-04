@@ -13477,127 +13477,148 @@ static char DSI_HMT_COLOR_TEMP_6500K_MDNIE_3[] = {
 	//end
 };
 
-static struct dsi_cmd_desc DSI_BYPASS_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_BYPASS_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_BYPASS_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_BYPASS_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_BYPASS_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_NEGATIVE_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_NEGATIVE_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_NEGATIVE_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_NEGATIVE_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_NEGATIVE_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_GRAYSCALE_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_GRAYSCALE_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_GRAYSCALE_NEGATIVE_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_GRAYSCALE_NEGATIVE_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_NEGATIVE_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_NEGATIVE_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_GRAYSCALE_NEGATIVE_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_COLOR_BLIND_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_COLOR_BLIND_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_BLIND_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_BLIND_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_BLIND_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_NIGHT_MODE_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_NIGHT_MODE_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_NIGHT_MODE_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_NIGHT_MODE_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_NIGHT_MODE_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_COLOR_LENS_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_COLOR_LENS_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_LENS_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_LENS_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_COLOR_LENS_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HBM_CE_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HBM_CE_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HBM_CE_D65_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HBM_CE_D65_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_D65_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_D65_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HBM_CE_D65_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_RGB_SENSOR_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_RGB_SENSOR_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_RGB_SENSOR_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_RGB_SENSOR_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_RGB_SENSOR_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_SCREEN_CURTAIN_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_SCREEN_CURTAIN_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_SCREEN_CURTAIN_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_SCREEN_CURTAIN_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_SCREEN_CURTAIN_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_LIGHT_NOTIFICATION_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_LIGHT_NOTIFICATION_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_LIGHT_NOTIFICATION_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_LIGHT_NOTIFICATION_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_LIGHT_NOTIFICATION_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HDR_VIDEO_1_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HDR_VIDEO_1_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_1_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_1_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_1_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HDR_VIDEO_2_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HDR_VIDEO_2_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_2_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_2_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_2_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HDR_VIDEO_3_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HDR_VIDEO_3_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_3_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_3_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_3_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HDR_VIDEO_4_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HDR_VIDEO_4_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_4_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_4_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_4_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_HDR_VIDEO_5_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HDR_VIDEO_5_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_5_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_5_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_HDR_VIDEO_5_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_D65_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_D65_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_D65_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_D65_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_D65_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_THIRD_D65_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_THIRD_D65_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_D65_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_D65_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_D65_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE_3, false, 0),
@@ -13605,91 +13626,106 @@ static struct dsi_cmd_desc DSI_VIDEO_ENHANCER_THIRD_AUTO_MDNIE[] = MDNIE_CMD_LW(
 
 ///////////////////////////////////////////////////////////////////////////////////
 
-static struct dsi_cmd_desc DSI_UI_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_UI_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_UI_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_UI_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_UI_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_UI_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_UI_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_UI_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_UI_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_UI_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_VIDEO_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_VIDEO_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_VIDEO_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_CAMERA_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_CAMERA_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_CAMERA_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_CAMERA_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_CAMERA_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_GALLERY_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_GALLERY_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_GALLERY_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_GALLERY_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_GALLERY_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_BROWSER_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_BROWSER_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_BROWSER_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_BROWSER_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_BROWSER_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_EBOOK_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_EBOOK_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_EBOOK_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_EBOOK_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_EBOOK_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_EMAIL_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_EMAIL_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_EMAIL_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_EMAIL_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_EMAIL_AUTO_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_TDMB_DYNAMIC_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_TDMB_DYNAMIC_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_DYNAMIC_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_DYNAMIC_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_DYNAMIC_MDNIE_3, false, 0),
 };
 
-static struct dsi_cmd_desc DSI_TDMB_AUTO_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_TDMB_AUTO_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_AUTO_MDNIE_1, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_AUTO_MDNIE_2, false, 0),
 	MDNIE_CMD_LW(DSI_TDMB_AUTO_MDNIE_3, false, 0),
@@ -13859,7 +13895,8 @@ static struct dsi_cmd_desc *mdnie_tune_value_dsi[MAX_APP_MODE][MAX_MODE][MAX_OUT
 	},
 };
 
-static struct dsi_cmd_desc DSI_HMT_COLOR_TEMP_6500K_MDNIE[] = MDNIE_CMD_LW(level_1_key_on, false, 0),
+static struct dsi_cmd_desc DSI_HMT_COLOR_TEMP_6500K_MDNIE[] = {
+	MDNIE_CMD_LW(level_1_key_on, false, 0),
 	{{0, MIPI_DSI_DCS_LONG_WRITE, 0, 0, 0, sizeof(DSI_HMT_COLOR_TEMP_6500K_MDNIE_1), DSI_HMT_COLOR_TEMP_6500K_MDNIE_1, 0, NULL}, false, 0, },
 	{{0, MIPI_DSI_DCS_LONG_WRITE, 0, 0, 0, sizeof(DSI_HMT_COLOR_TEMP_6500K_MDNIE_2), DSI_HMT_COLOR_TEMP_6500K_MDNIE_2, 0, NULL}, false, 0, },
 	{{0, MIPI_DSI_DCS_LONG_WRITE, 0, 0, 0, sizeof(DSI_HMT_COLOR_TEMP_6500K_MDNIE_3), DSI_HMT_COLOR_TEMP_6500K_MDNIE_3, 0, NULL}, false, 0, },

@@ -123,6 +123,36 @@
 			pins = "gpio3";
 		};
 	};
+
+        panel_wm6676z21_esd_2_active: panel_wm6676z21_esd_2_active {
+
+                config {
+                        bias-disable;
+                        input-enable;
+                        drive-strength = <0x02>;
+                        pins = "gpio43";
+                };
+
+                mux {
+                        function = "gpio";
+                        pins = "gpio43";
+                };
+        };
+
+        panel_wm6676z21_esd_2_suspend: panel_wm6676z21_esd_2_suspend {
+
+                config {
+                        bias-disable;
+                        input-enable;
+                        drive-strength = <0x02>;
+                        pins = "gpio43";
+                };
+
+                mux {
+                        function = "gpio";
+                        pins = "gpio43";
+                };
+        };
 };
 
 &soc {
@@ -136,12 +166,12 @@
 		vddio-supply = <&L8C>;
 		qcom,panel-te-source = <0x00>;
 		qcom,platform-te-gpio = <&tlmm 0x50 0x0>;
-		pinctrl-1 = <&panel_yd01_reset_suspend &panel_yd01_te_suspend &panel_yd01_ubcon_suspend &panel_yd01_esd_1_suspend>;
-		pinctrl-0 = <&panel_yd01_reset_active &panel_yd01_te_active &panel_yd01_ubcon_active &panel_yd01_esd_1_active>;
+		pinctrl-1 = <&panel_yd01_reset_suspend &panel_yd01_te_suspend &panel_yd01_ubcon_suspend &panel_yd01_esd_1_suspend &panel_wm6676z21_esd_2_suspend>;
+		pinctrl-0 = <&panel_yd01_reset_active &panel_yd01_te_active &panel_yd01_ubcon_active &panel_yd01_esd_1_active &panel_wm6676z21_esd_2_active>;
 		pinctrl-names = "panel_active", "panel_suspend";
 		clock-names = "mux_byte_clk0", "mux_pixel_clk0", "cphy_byte_clk0", "cphy_pixel_clk0", "src_byte_clk0", "src_pixel_clk0", "shadow_byte_clk0", "shadow_pixel_clk0", "shadow_cphybyte_clk0", "shadow_cphypixel_clk0", "mdp_core_clk";
 		clocks = <&mdss_dsi_phy0 0x6>, <&mdss_dsi_phy0 0x9>, <&mdss_dsi_phy0 0x12>, <&mdss_dsi_phy0 0x15>, <&mdss_dsi_phy0 0x3>, <&mdss_dsi_phy0 0x8>, <&mdss_dsi_phy0 0xd>, <&mdss_dsi_phy0 0x11>, <&mdss_dsi_phy0 0x16>, <&mdss_dsi_phy0 0x19>, <&dispcc DISP_CC_MDSS_MDP_CLK>;
-		qcom,dsi-default-panel = <&ss_dsi_panel_S6E3FC3_AMS646YD01_LO_FHD>;
+		qcom,dsi-default-panel = <&ss_dsi_panel_SW83109_WM6676Z21_FHD>;
 		qcom,mdp = <&mdss_mdp>;
 		qcom,dsi-phy = <&mdss_dsi_phy0>;
 		qcom,dsi-ctrl = <&mdss_dsi0>;
@@ -153,7 +183,7 @@
 		label = "ss_dsi_panel_PBA_BOOTING_FHD";
 	};
 
-	ss_dsi_panel_S6E3FC3_AMS646YD01_LO_FHD_display: qcom,dsi-display@1 {
-		label = "ss_dsi_panel_S6E3FC3_AMS646YD01_LO_FHD";
+	ss_dsi_panel_SW83109_WM6676Z21_FHD_display: qcom,dsi-display@3 {
+		label = "ss_dsi_panel_SW83109_WM6676Z21_FHD";
 	};
 };
