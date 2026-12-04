@@ -9949,9 +9949,9 @@ int samsung_panel_initialize(char *panel_string, unsigned int ndx)
 	else if (!strncmp(panel_string, "ss_dsi_panel_PBA_BOOTING_FHD_DSI1", strlen(panel_string)))
 		vdd->panel_func.samsung_panel_init = PBA_BOOTING_FHD_DSI1_init;
 #endif
-#if IS_ENABLED(CONFIG_PANEL_S6E3FC3_AMS646YD01_LO_FHD) /* a52sxq, panel directory from the 5.4 tree */
-	else if (!strncmp(panel_string, "ss_dsi_panel_S6E3FC3_AMS646YD01_LO_FHD", strlen(panel_string)))
-		vdd->panel_func.samsung_panel_init = S6E3FC3_AMS646YD01_LO_FHD_init;
+#if IS_ENABLED(CONFIG_PANEL_SW83109_WM6676Z21_FHD)
+	else if (!strncmp(panel_string, "ss_dsi_panel_SW83109_WM6676Z21_FHD", strlen(panel_string)))
+		vdd->panel_func.samsung_panel_init = SW83109_WM6676Z21_FHD_init;
 #endif
 #if IS_ENABLED(CONFIG_PANEL_S6E3FAB_AMB624XT01_FHD)
 	else if (!strncmp(panel_string, "ss_dsi_panel_S6E3FAB_AMB624XT01_FHD", strlen(panel_string)))

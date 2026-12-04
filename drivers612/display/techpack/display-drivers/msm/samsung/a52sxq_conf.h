@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* a52sxq: panel selection for the Samsung display framework (was Kconfig on 5.4). */
-#define CONFIG_PANEL_S6E3FC3_AMS646YD01_LO_FHD 1
+#define CONFIG_PANEL_SW83109_WM6676Z21_FHD 1
 #define CONFIG_SEC_PANEL_NOTIFIER_V2 1
 
 /*

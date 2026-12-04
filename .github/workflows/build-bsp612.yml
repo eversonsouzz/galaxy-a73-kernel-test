@@ -20,7 +20,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             bc bison flex libssl-dev libelf-dev libdw-dev pkg-config dwarves \
-            device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd
+            device-tree-compiler cpio lz4 rsync kmod python3 xz-utils zstd patch
 
       - name: Instalar Rust 1.82.0 + rust-src
         run: |
@@ -59,12 +59,14 @@ jobs:
           "$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379/bin/clang" --version
           "$HOME/android/prebuilts/clang-tools/linux-x86/bin/bindgen" --version
 
-      - name: Baixar sources do bsp612 (shallow)
+      - name: Baixar sources do bsp612 e display (shallow)
         run: |
           ./tools/fetch-sources.sh \
             bsp612/kernel \
             donors/clo-kernel-6.12 \
-            donors/clo-devicetree-6.12
+            donors/clo-devicetree-6.12 \
+            donors/display-drivers \
+            donors/mm-drivers
 
       - name: Montar e compilar bsp612 (GKI + soc-repo + dtbs)
         env:
@@ -89,17 +91,59 @@ jobs:
           sh drivers612/touch/build.sh
           ls -lh samsung612/modules/sec_core/*.ko drivers612/touch/src/*.ko
 
-      - name: Upload do artefato bsp612-dist
+      - name: Preparar e compilar display A73 SW83109 (msm_drm.ko)
+        run: |
+          ./tools/prepare-vendored.sh \
+            drivers612/display/techpack/mm-drivers \
+            drivers612/display/techpack/display-drivers
+
+          if ! JOBS=4 ./drivers612/display/build.sh; then
+            echo "=== ERRO NO BUILD DO DISPLAY - MOSTRANDO ULTIMAS LINHAS DOS LOGS ==="
+            for f in drivers612/display/logs/*.log; do
+              echo "--- $f ---"
+              grep -nE "error:|ERROR:|undefined|fatal" "$f" | tail -n 60 || true
+              tail -n 30 "$f" || true
+            done
+            exit 1
+          fi
+          ls -lh \
+            drivers612/display/lcd_class/*.ko \
+            drivers612/display/sec_panel_notifier_v2/*.ko \
+            drivers612/display/techpack/display-drivers/msm/msm_drm.ko
+
+      - name: Empacotar e remover debug symbols dos módulos (.ko)
+        if: success()
+        run: |
+          STRIP="$HOME/android/prebuilts/clang/host/linux-x86/clang-r547379/bin/llvm-strip"
+          rm -rf out-pack
+          mkdir -p out-pack/dtb out-pack/modules/base out-pack/modules/a73
+
+          cp bsp612/out/dist/Image out-pack/
+          cp bsp612/out/dist/dtb/yupik.dtb out-pack/dtb/
+          cp bsp612/out/dist/modules-gki.list bsp612/out/dist/modules-soc.list out-pack/
+          find bsp612/out/dist/lib -name '*.ko' -exec cp {} out-pack/modules/base/ \;
+
+          cp samsung612/modules/sec_core/sec_core.ko out-pack/modules/a73/
+          cp drivers612/touch/src/*.ko out-pack/modules/a73/
+          cp drivers612/display/lcd_class/lcd.ko out-pack/modules/a73/
+          cp drivers612/display/sec_panel_notifier_v2/sec_panel_notifier_v2.ko out-pack/modules/a73/
+          cp drivers612/display/techpack/display-drivers/msm/msm_drm.ko out-pack/modules/a73/
+
+          find out-pack/modules -name '*.ko' -exec "$STRIP" --strip-debug {} +
+          du -sh out-pack out-pack/Image out-pack/modules/base out-pack/modules/a73
+
+      - name: Upload do artefato enxuto (a73-bsp612-out)
+        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: bsp612-dist
-          path: |
-            bsp612/out/dist/Image
-            bsp612/out/dist/dtb/yupik.dtb
-            bsp612/out/dist/modules-gki.list
-            bsp612/out/dist/modules-soc.list
-            bsp612/out/dist/lib/
-            bsp612/out/config-not-taken.txt
-            samsung612/modules/sec_core/sec_core.ko
-            drivers612/touch/src/*.ko
+          name: a73-bsp612-out
+          path: out-pack/
           retention-days: 5
+
+      - name: Upload dos logs do display
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: display-build-logs
+          path: drivers612/display/logs/
+          retention-days: 3
